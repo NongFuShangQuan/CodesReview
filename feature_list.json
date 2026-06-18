@@ -1,0 +1,17 @@
+﻿{
+  "project": "代码审查大师",
+  "status": "completed",
+  "features": [
+    {"id": "F01", "name": "环境初始化与骨架", "status": "completed", "owner": "default", "note": "项目骨架与治理文件已创建"},
+    {"id": "F02", "name": "后端最小入口", "status": "completed", "owner": "default", "note": "FastAPI 最小服务已落地"},
+    {"id": "F03", "name": "架构设计文档", "status": "completed", "owner": "default", "note": "已输出系统设计"},
+    {"id": "F04", "name": "本地扫描服务", "status": "completed", "owner": "default", "note": "扫描服务与任务 API 已落地"},
+    {"id": "F05", "name": "AI 审查管线", "status": "completed", "owner": "default", "note": "审查编排与报告能力已落地"},
+    {"id": "F06", "name": "报告生成", "status": "completed", "owner": "default", "note": "Markdown 与 HTML 报告已落地"},
+    {"id": "F07", "name": "GitHub PR 集成", "status": "completed", "owner": "default", "note": "PR 拉取与 PR 审查 API 已落地"},
+    {"id": "F08", "name": "历史与团队协作", "status": "completed", "owner": "default", "note": "历史查询、成员管理与评论已落地"},
+    {"id": "F09", "name": "桌面壳与 UI", "status": "completed", "owner": "default", "note": "Python 桌面客户端壳已落地"},
+    {"id": "F10", "name": "打包发布", "status": "completed", "owner": "default", "note": "Windows 打包脚本已落地"}
+  ],
+  "last_updated": "2026-05-31"
+}

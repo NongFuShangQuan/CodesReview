@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>代码审查大师</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #f8fafc; background: linear-gradient(135deg, #0f172a, #1e293b); }
+    .container { max-width: 960px; margin: 40px auto; padding: 0 24px; }
+    header h1 { margin-bottom: 4px; }
+    header .sub { color: #94a3b8; margin-bottom: 24px; }
+    .card { background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .row { display: flex; gap: 12px; }
+    input[type="text"] { flex: 1; padding: 12px; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #f8fafc; }
+    button { padding: 12px 18px; border: 0; border-radius: 8px; background: linear-gradient(90deg, #22d3ee, #818cf8); color: #0f172a; font-weight: 700; cursor: pointer; }
+    .status { color: #cbd5e1; margin-top: 12px; }
+    pre { white-space: pre-wrap; background: #111827; color: #f8fafc; border-radius: 8px; padding: 16px; min-height: 120px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>代码审查大师</h1>
+      <div class="sub">本地桌面客户端</div>
+    </header>
+    <section class="card">
+      <h2>新建审查</h2>
+      <div class="row">
+        <input id="path" type="text" placeholder="输入本地文件或目录路径" />
+        <button id="review">开始审查</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>结果</h2>
+      <div id="status" class="status">等待中</div>
+      <pre id="output"></pre>
+    </section>
+  </div>
+  <script>
+    const API = '/api';
+    document.getElementById('review').addEventListener('click', async () => {
+      const target = document.getElementById('path').value.trim();
+      const status = document.getElementById('status');
+      const output = document.getElementById('output');
+      if (!target) { status.textContent = '请输入路径'; return; }
+      status.textContent = '审查中...';
+      output.textContent = '';
+      try {
+        const res = await fetch(`${API}/reviews`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target_path: target }),
+        });
+        const task = await res.json();
+        if (!res.ok) throw new Error(task.detail || '审查失败');
+        const reportRes = await fetch(`${API}/reviews/${task.review_id}/report`);
+        const report = await reportRes.json();
+        if (!reportRes.ok) throw new Error(report.detail || '报告获取失败');
+        status.textContent = `审查完成，问题数：${task.issues_count}`;
+        output.textContent = report.markdown;
+      } catch (e) {
+        status.textContent = '审查失败';
+        output.textContent = String(e);
+      }
+    });
+  </script>
+</body>
+</html>

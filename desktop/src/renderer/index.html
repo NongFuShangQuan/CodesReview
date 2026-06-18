@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>代码审查大师</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:18900; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>代码审查大师</h1>
+      <div class="sub">Electron + FastAPI 桌面版</div>
+    </header>
+
+    <section class="card">
+      <h2>新建本地审查</h2>
+      <div class="row">
+        <input id="path" type="text" placeholder="输入本地文件或目录绝对路径" />
+        <button id="review">开始审查</button>
+      </div>
+      <div class="hint">示例：E:/code/project 或 C:\repo\src</div>
+    </section>
+
+    <section class="card">
+      <h2>审查结果</h2>
+      <div id="status" class="status">等待审查...</div>
+      <pre id="output"></pre>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

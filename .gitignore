@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 虚拟环境
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 运行时数据
+data/*.db
+logs/
+output/
+
+# Electron
+desktop/node_modules/
+desktop/dist/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 打包产物
+*.spec
